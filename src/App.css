@@ -1,0 +1,335 @@
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+.pb-layout {
+  display: flex;
+  height: 100dvh;
+  font-family: "Outfit", "Helvetica Neue", sans-serif;
+  background: #07070f;
+  color: #e0ddf8;
+  overflow: hidden;
+  position: relative;
+
+}
+
+.pb-sidebar {
+  width: auto;
+}
+
+.pb-preview {
+  width: 100%;
+  flex: 1;
+}
+
+
+
+.pb-fab {
+  display: none !important;
+}
+.pb-overlay {
+  display: none !important;
+}
+.drawer-close-btn {
+  display: none !important;
+}
+
+/* ── Mobile: ≤ 768px */
+@media (max-width: 768px) {
+  .pb-layout {
+    flex-direction: column;
+  }
+
+  /* Preview fills the whole screen */
+  .pb-preview {
+    flex: 1;
+    width: 100%;
+  }
+
+  /*
+           * Sidebar becomes a full-screen slide-up drawer.
+           * Starts off-screen below the viewport.
+           */
+  .pb-sidebar {
+    position: fixed;
+    inset: 0;
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: 100%;
+    z-index: 200;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.32, 0, 0.28, 1);
+    border-right: none !important;
+    border-top: 1px solid #1e1e30;
+  }
+
+  /* Open state — slides into view */
+  .pb-sidebar.is-open {
+    transform: translateY(0);
+  }
+
+  /* Backdrop overlay */
+  .pb-overlay {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 199;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: opacity 0.28s ease;
+  }
+  .pb-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .pb-overlay:not(.is-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* FAB — fixed in bottom-right corner */
+  .pb-fab {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 300;
+    background: linear-gradient(135deg, #6d5aed, #a78bfa);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    /* 52px height = comfortable touch target */
+    height: 52px;
+    padding: 0 22px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(109, 90, 237, 0.45);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+    /* Hide FAB when drawer is open so it doesn't overlap */
+  }
+  .pb-fab:active {
+    transform: scale(0.96);
+  }
+  .pb-fab.drawer-open {
+    /* Sink the FAB behind the overlay when drawer is open */
+    z-index: 0;
+  }
+
+  /* Show the close X button inside the sidebar header */
+  .drawer-close-btn {
+    display: flex !important;
+  }
+}
+
+/* ── Small mobile: ≤ 390px (iPhone SE, narrow phones) ── */
+@media (max-width: 390px) {
+  .pb-fab {
+    bottom: 16px;
+    right: 14px;
+    height: 48px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+}
+
+/* ── Tablet portrait: 481px – 768px ──────────────────── */
+@media (min-width: 481px) and (max-width: 768px) {
+  /*
+           * On tablet portrait the drawer only covers ~80% of the
+           * screen height so the user can still see the preview peeking
+           * behind the backdrop — a pattern familiar from bottom sheets.
+           */
+  .pb-sidebar {
+    top: 20%;
+    border-radius: 16px 16px 0 0;
+  }
+}
